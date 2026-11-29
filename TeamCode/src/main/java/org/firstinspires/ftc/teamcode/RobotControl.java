@@ -1,18 +1,22 @@
 package org.firstinspires.ftc.teamcode;
 
+import com.pedropathing.drivetrain.DrivePowers;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.driveTrain.FieldCentricDrive;
 import org.firstinspires.ftc.teamcode.mechanisms.Flower;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.mechanisms.ShootSequence;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /*
  * ROBOT CONTROL
  *
- * GAMEPAD 1 - DRIVE (field-centric)
+ * GAMEPAD 1 - DRIVE (Pedro Pathing field-centric, holds position when sticks are released)
  *   Left stick      drive / strafe
  *   Right stick X   turn
  *   Right trigger   slow mode (hold)
@@ -34,7 +38,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.ShootSequence;
 @TeleOp(name = "Robot Control")
 public class RobotControl extends LinearOpMode {
 
-    private FieldCentricDrive drive;   // driveTrain/FieldCentricDrive
+    private Follower follower;         // Pedro Pathing (pedro/Constants) - drive + Pinpoint
     private Intake intake;             // mechanisms/Intake
     private Outtake outtake;           // mechanisms/Outtake
     private Flower flower;             // mechanisms/Flower
@@ -42,12 +46,18 @@ public class RobotControl extends LinearOpMode {
 
     private static final double SLOW_MODE_SPEED = 0.35;   // right trigger slow mode
 
+    // Heading that counts as "forward" for field-centric driving.
+    // Re-zeroing changes only this, not Pedro's pose, so odometry stays intact.
+    private double headingOffsetRad = 0.0;
+
     @Override
     public void runOpMode() {
 
         // ---- INIT ----
         // ROBOT MUST BE STILL here (Pinpoint IMU calibrates).
-        drive   = new FieldCentricDrive(hardwareMap);
+        follower = Constants.create(hardwareMap);
+        follower.setPose(new Pose(0, 0, 0));   // start at origin, facing "forward"
+        follower.update();
         intake  = new Intake(hardwareMap);
         outtake = new Outtake(hardwareMap);
         flower  = new Flower(hardwareMap);
@@ -61,7 +71,7 @@ public class RobotControl extends LinearOpMode {
 
         waitForStart();
 
-        flower.down();   // start in the down position
+        flower.up();   // start in the down position
 
         // ---- LOOP ----
         while (opModeIsActive()) {
@@ -72,11 +82,22 @@ public class RobotControl extends LinearOpMode {
             double turn    =  gamepad1.right_stick_x;
             double speed   = gamepad1.right_trigger > 0.5 ? SLOW_MODE_SPEED : 1.0;
 
-            drive.drive(forward, strafe, turn, speed);
-
             if (gamepad1.options) {
-                drive.resetHeading();
+                headingOffsetRad = follower.pose().heading();
             }
+
+            // Pedro field-centric: rotates stick input by the robot's heading.
+            DrivePowers powers = ManualDrive.fieldCentric(
+                    forward * speed,
+                    strafe  * speed,
+                    turn    * speed,
+                    follower.pose().heading() - headingOffsetRad
+            );
+
+            // Drives normally while the sticks are moved; when they're released,
+            // Pedro holds the current pose so the robot can't get pushed around.
+            ManualDrive.driveOrHold(follower, powers);
+            follower.update();   // must run every loop
 
             // ================= GAMEPAD 2: SHOOT SEQUENCES =================
             boolean rightTrigger = gamepad2.right_trigger > 0.5;
@@ -155,7 +176,9 @@ public class RobotControl extends LinearOpMode {
 
             // ================= TELEMETRY =================
 
-            drive.addTelemetry(telemetry);
+            Pose pose = follower.pose();
+            telemetry.addData("X / Y (in)", "%.1f / %.1f", pose.x(), pose.y());
+            telemetry.addData("Heading (deg)", "%.1f", Math.toDegrees(pose.heading() - headingOffsetRad));
             intake.addTelemetry(telemetry);
             outtake.addTelemetry(telemetry);
             flower.addTelemetry(telemetry);
