@@ -16,7 +16,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class ShootSequence {
 
     // ---- Timing (seconds) - tune these on the robot ----
-    public static final double SPIN_UP_TIME = 3.0;   // shooter spin-up before the first kick
+    public static final double SPIN_UP_TIME = 4.5;   // shooter spin-up before the first kick
     public static final double KICK_TIME    = 0.3;   // how long the kicker stays out (placeholder - tune)
     public static final double FEED_TIME    = 3.0;   // intake run time to load the second ball
 

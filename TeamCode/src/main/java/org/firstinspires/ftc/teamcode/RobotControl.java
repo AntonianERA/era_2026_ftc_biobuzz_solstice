@@ -78,8 +78,8 @@ public class RobotControl extends LinearOpMode {
 
             // ================= GAMEPAD 1: DRIVE =================
             double forward = -gamepad1.left_stick_y;   // stick forward is negative
-            double strafe  =  gamepad1.left_stick_x;
-            double turn    =  gamepad1.right_stick_x;
+            double strafe  = -gamepad1.left_stick_x;   // flipped: Pedro treats +Y as LEFT
+            double turn    =  -gamepad1.right_stick_x;
             double speed   = gamepad1.right_trigger > 0.5 ? SLOW_MODE_SPEED : 1.0;
 
             if (gamepad1.options) {
@@ -249,7 +249,7 @@ public class RobotControl extends LinearOpMode {
 //            telemetry.addData("Power ", outake.getPower());
 //            telemetry.update();
 
-
+// ross is
         }
 
 

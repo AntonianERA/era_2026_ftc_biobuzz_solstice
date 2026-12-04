@@ -13,9 +13,9 @@ import org.firstinspires.ftc.teamcode.mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.mechanisms.ShootSequence;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-/** Shoots the preloads from the start pose, then follows AutoPaths.path1(). */
-@Autonomous(name = "Shoot Then Path", group = "Autonomous")
-public class PedroShootThenPathAuto extends LinearOpMode {
+/** red1: shoots the preloads from the red start pose, then follows AutoPaths.path1(). */
+@Autonomous(name = "red1", group = "Autonomous")
+public class Red1 extends LinearOpMode {
 
     // true = both balls (same as TeleOp right trigger), false = one ball (left trigger)
     private static final boolean SHOOT_BOTH_BALLS = true;

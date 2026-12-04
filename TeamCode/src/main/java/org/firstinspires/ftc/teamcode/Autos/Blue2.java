@@ -10,9 +10,9 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-/** Just follows AutoPaths.path1(). */
-@Autonomous(name = "Path Only", group = "Autonomous")
-public class PedroPathAuto extends LinearOpMode {
+/** blue2: just follows the blue path (BluePaths.path1()), no shooting. */
+@Autonomous(name = "blue2", group = "Autonomous")
+public class Blue2 extends LinearOpMode {
 
     private Follower follower;
 
@@ -21,7 +21,7 @@ public class PedroPathAuto extends LinearOpMode {
         // ---- INIT (robot still - Pinpoint calibrates) ----
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        follower.setPose(AutoPaths.start);
+        follower.setPose(BluePaths.start);
         follower.update();
 
         telemetry.addData("Status", "Initialized - place robot at start pose");
@@ -29,7 +29,7 @@ public class PedroPathAuto extends LinearOpMode {
 
         waitForStart();
 
-        schedule(follow(follower, AutoPaths.path1()));
+        schedule(follow(follower, BluePaths.path1()));
 
         // ---- LOOP ----
         while (opModeIsActive()) {
