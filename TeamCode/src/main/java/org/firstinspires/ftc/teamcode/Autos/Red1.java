@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.mechanisms.ShootSequence;
+import org.firstinspires.ftc.teamcode.mechanisms.Flower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /** red1: shoots the preloads from the red start pose, then follows AutoPaths.path1(). */
@@ -21,6 +22,7 @@ public class Red1 extends LinearOpMode {
     private static final boolean SHOOT_BOTH_BALLS = true;
 
     private Follower follower;
+    private Flower flower;
     private Intake intake;
     private Outtake outtake;
     private ShootSequence shooter;
@@ -33,6 +35,9 @@ public class Red1 extends LinearOpMode {
         follower.setPose(AutoPaths.start);
         follower.update();
 
+        flower = new Flower(hardwareMap);
+        flower.up();   // flower stays UP for the whole auto
+
         intake  = new Intake(hardwareMap);
         outtake = new Outtake(hardwareMap);
         shooter = new ShootSequence(outtake, intake);
@@ -42,6 +47,7 @@ public class Red1 extends LinearOpMode {
         telemetry.update();
 
         waitForStart();
+        flower.up();   // re-command after start; servo holds it there
 
         // ---- STEP 1: SHOOT (robot stays parked at the start pose) ----
         if (SHOOT_BOTH_BALLS) {

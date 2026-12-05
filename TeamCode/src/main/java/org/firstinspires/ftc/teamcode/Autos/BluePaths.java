@@ -14,7 +14,7 @@ public class BluePaths {
     private static final PoseFactory poseFactory = PoseFactory.degrees();
 
     public static final Pose start         = poseFactory.of(83.181, 133.1178, 90);
-    public static final Pose path1         = poseFactory.of(133.9422, 41.8535, 180);
+    public static final Pose path1         = poseFactory.of(130.9422, 41.8535, 180);
     public static final Pose path1Control1 = poseFactory.of(114.4782, 115.3818, 0);   // only X/Y matter
 
     public static Path path1() {

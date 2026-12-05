@@ -15,7 +15,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
  */
 public class Outtake {
 
-    public static final double SHOOT_RPM     = 2150;
+    public static final double SHOOT_RPM     = 2300;
     public static final double REVERSE_RPM   = 1900;
     public static final double TICKS_PER_REV = 28;   // motor encoder ticks per revolution
 

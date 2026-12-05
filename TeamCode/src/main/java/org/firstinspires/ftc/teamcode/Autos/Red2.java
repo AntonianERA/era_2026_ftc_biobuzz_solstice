@@ -8,6 +8,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
+import org.firstinspires.ftc.teamcode.mechanisms.Flower;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 /** red2: just follows the red path (AutoPaths.path1()), no shooting. */
@@ -15,6 +16,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class Red2 extends LinearOpMode {
 
     private Follower follower;
+    private Flower flower;
 
     @Override
     public void runOpMode() {
@@ -24,10 +26,14 @@ public class Red2 extends LinearOpMode {
         follower.setPose(AutoPaths.start);
         follower.update();
 
+        flower = new Flower(hardwareMap);
+        flower.up();   // flower stays UP for the whole auto
+
         telemetry.addData("Status", "Initialized - place robot at start pose");
         telemetry.update();
 
         waitForStart();
+        flower.up();   // re-command after start; servo holds it there
 
         schedule(follow(follower, AutoPaths.path1()));
 
