@@ -9,7 +9,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 // Time-based autonomous: spin up outake, kick, reset kicker, then drive forward.
-@Autonomous(name = "shoot then drive")
+
 public class shootThenStraight extends LinearOpMode {
 
     // ---- Tuning values ----

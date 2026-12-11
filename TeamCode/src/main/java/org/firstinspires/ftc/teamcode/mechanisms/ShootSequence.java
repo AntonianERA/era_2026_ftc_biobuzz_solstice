@@ -7,8 +7,8 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 /**
  * Automatic shooting sequences that use the Outtake and Intake together.
  *
- *   Double shot: spin up -> kick -> run intake to load ball 2 -> kick -> shooter off
- *   Single shot: spin up -> kick -> shooter off
+ *   Double shot: spin up -> kick -> run intake to load ball 2 -> kick -> back to idle RPM
+ *   Single shot: spin up -> kick -> back to idle RPM
  *
  * Non-blocking: start one with shootDouble() / shootOnce(), then call update()
  * every loop. The robot keeps driving while it runs. cancel() stops it.
@@ -105,7 +105,7 @@ public class ShootSequence {
 
     private void finish() {
         outtake.resetKicker();
-        outtake.stopShooter();
+        outtake.idle();          // drop back to idle RPM instead of stopping
         intake.stop();
         step = Step.IDLE;
     }

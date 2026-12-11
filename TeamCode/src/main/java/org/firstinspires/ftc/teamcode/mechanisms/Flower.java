@@ -13,7 +13,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class Flower {
 
     public static final double UP_POS   = 1;
-    public static final double DOWN_POS = 0.0;
+    public static final double DOWN_POS = 0.13;
 
     private final Servo flower;
     private boolean isUp = false;

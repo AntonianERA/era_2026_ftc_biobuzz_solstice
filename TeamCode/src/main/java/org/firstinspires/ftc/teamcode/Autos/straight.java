@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 // Time-based autonomous. Drives forward for 1 second at 25% power.
-@Autonomous(name = "just drive")
+
 public class straight extends LinearOpMode {
 
     private DcMotor frontLeftDrive = null;

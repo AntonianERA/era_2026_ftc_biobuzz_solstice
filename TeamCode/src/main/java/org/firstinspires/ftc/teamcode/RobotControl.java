@@ -26,7 +26,8 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
  *   X / Y           both intakes in / out
  *   A / B           intake2 only in / out
  *   DPAD UP / DOWN  intake only in / out
- *   Right bumper    shooter forward
+ *   (no button)     shooter idles at Outtake.IDLE_RPM (1000) the whole match
+ *   Right bumper    shooter forward (full SHOOT_RPM)
  *   DPAD LEFT       shooter backward
  *   Left bumper     kicker
  *   Right trigger   SHOOT 2 (spin up, kick, feed, kick, stop)
@@ -154,8 +155,6 @@ public class RobotControl extends LinearOpMode {
                     outtake.shoot();
                 } else if (gamepad2.dpad_left) {
                     outtake.reverse();
-                } else {
-                    outtake.stopShooter();
                 }
 
                 if (gamepad2.left_bumper) {
